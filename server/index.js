@@ -39,7 +39,7 @@ async function answer(question,docs){
  messages.push(first,{role:'tool',tool_call_id:call.id,content:JSON.stringify(records)})
  const final=await completion({})
  if(!final.content)throw Error('No answer')
- return {source:records.map(d=>d.source).join(' · '),text:final.content}
+ return {source:records.map(d=>d.source).join(' · '),text:final.content,generated:true}
 }
 app.post('/api/ask',rateLimit({windowMs:60000,limit:8}),async(req,res)=>{
  const q=req.body?.question
