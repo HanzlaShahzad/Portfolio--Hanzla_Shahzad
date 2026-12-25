@@ -1,0 +1,24 @@
+{
+  "name": "hanzla-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "node server/index.js",
+    "test": "node --test server/*.test.js",
+    "dev:next": "next dev",
+    "dev": "next dev"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.0",
+    "lucide-react": "^0.577.0",
+    "mongodb": "^7.1.0",
+    "next": "16.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "simple-icons": "^16.41.0"
+  }
+}
