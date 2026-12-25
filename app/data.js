@@ -1,0 +1,16 @@
+export const projects=[
+{title:'ShopNest',category:'Full-stack e-commerce',repo:'Ecommerce-Store',site:'https://shop-nest.hanzlashahzad41.workers.dev/',desc:'A MERN storefront with Stripe checkout and separate access for shoppers and administrators.',detail:'I managed cart state with Redux Toolkit and built Express endpoints for the store. JWT verifies who is signed in, and role checks restrict administrative actions. MongoDB stores the products, users and orders.',tools:'MongoDB · Express · React · Node.js · Stripe'},
+{title:'CodeWire Solutions',category:'Agency website',repo:'Custom-Software-Development-Services-Website',site:'https://codewiresolutions.com/',desc:'A responsive website for a software team to showcase its services and technology stack.',detail:'I contributed to the frontend, building reusable React components with Tailwind CSS, managing shared state and connecting the interface to APIs. I collaborated with the team through GitHub.',tools:'React · Tailwind CSS · Redux Toolkit'},
+{title:'Hotel Calendar',category:'Dashboard prototype',repo:'Hotel-Calendar',desc:'A front desk dashboard that helps hotel staff see expected arrivals and spot VIP guests.',detail:'I used sample guest data to explore what staff need at the start of a shift. The interface brings arrival counts, guest categories and a simulated messaging view together in one place.',tools:'Bootstrap · JavaScript · HTML'}
+]
+export const knowledge=[...projects.map(p=>({source:p.title,text:p.desc+' '+p.detail+' '+p.tools})),
+{source:'Experience',text:'Hanzla Shahzad has worked as a Full Stack Developer at CodeWire Solutions Ltd. since September 2026. His work includes REST APIs, access control, Redis caching, rate limiting, Docker and Cloudflare.'},
+{source:'AI development',text:'Hanzla is building a ShopNest support assistant with LangChain, LangGraph, Pinecone and Ollama. It uses retrieval-augmented generation (RAG) to find relevant store policies and check whether they support an answer. He also works with generative AI and agentic AI workflows.'},
+{source:'Education',text:'Hanzla studied Software Engineering (BSSE) at COMSATS Institute of Information Technology from August 2022 to July 2026.'},
+{source:'Contact',text:'Hanzla is open to full-stack and AI roles. Contact him through LinkedIn.'},
+{source:'Technical skills',text:'His stack includes JavaScript, Next.js, React, Node.js, Express, MongoDB, Redis, PostgreSQL, Tailwind CSS and Redux Toolkit.'}]
+export function retrieve(q){
+ const words=[...new Set(q.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(w=>w.length>1&&!('a the is what which he his about you tell me with and for has your do can how did hanzla shahzad does work on this to in of it use built'.split(' ').includes(w)))
+ const terms=words.map(w=>({job:'experience',career:'experience',study:'education',degree:'education',phone:'contact',skills:'skills',projects:'storefront',agents:'agentic',agent:'agentic',genai:'generative',backend:'express',frontend:'react'}[w]||w))
+ return knowledge.map(doc=>({...doc,score:terms.reduce((n,w)=>n+(doc.source.toLowerCase().includes(w)?4:doc.text.toLowerCase().split(/[^a-z0-9]+/).includes(w)?1:0),0)})).filter(d=>d.score).sort((a,b)=>b.score-a.score).slice(0,3)
+}
